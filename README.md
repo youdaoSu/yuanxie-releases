@@ -1,18 +1,18 @@
 # 远协 · 客户端下载
 
-**当前版本：0.20.15** · [查看最新发布说明与全部附件](https://github.com/youdaoSu/yuanxie-releases/releases/latest)
+**当前版本：0.20.16** · [查看最新发布说明与全部附件](https://github.com/youdaoSu/yuanxie-releases/releases/latest)
 
 正式入口：[yuanxie.hengyuan.team](https://yuanxie.hengyuan.team)。新版客户端默认连接此入口，并验证服务器签名。旧客户端如仍连接旧 Pages 地址，请先下载新版；用户主动填写的自定义服务器设置会保留。
 
 | 电脑 | 安装包 | 安装方式 |
 | --- | --- | --- |
-| Windows x64（Intel / AMD） | [Windows 0.20.15 EXE 安装包](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.15/YuanXie-0.20.15-Windows-x64.exe) | 双击安装；再次运行新版安装包可覆盖升级；系统「已安装的应用」中卸载 |
-| Mac Apple Silicon（M 系列） | [macOS 0.20.15 ARM64 PKG 安装包](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.15/YuanXie-0.20.15-macOS-arm64.pkg) · [DMG](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.15/YuanXie-Desktop-0.20.15-macOS-arm64.dmg) | PKG 安装到「应用程序／远协.app」，新版可覆盖升级；退出应用后移至废纸篓卸载 |
+| Windows x64（Intel / AMD） | [Windows 0.20.16 EXE 安装包](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.16/YuanXie-0.20.16-Windows-x64.exe) | 双击安装；再次运行新版安装包可覆盖升级；系统「已安装的应用」中卸载 |
+| Mac Apple Silicon（M 系列） | [macOS 0.20.16 ARM64 PKG 安装包](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.16/YuanXie-0.20.16-macOS-arm64.pkg) · [DMG](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.16/YuanXie-Desktop-0.20.16-macOS-arm64.dmg) | PKG 安装到「应用程序／远协.app」，新版可覆盖升级；退出应用后移至废纸篓卸载 |
 | Ubuntu / Debian x64（暂停更新） | [Linux 0.20.2 x64 DEB](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.2/YuanXie-Desktop-0.20.2-Linux-x64.deb) | 使用系统软件安装器；其他附件见 0.20.2 发布页 |
 
 每份安装包提供同名 SHA-256 校验文件。Windows 安装和卸载仅处理程序文件，保留用户设置。Mac PKG 尚无 Apple Installer 签名，应用沿用开发签名，尚未通过 Apple 公证。Linux 在软件管理器安装、更新和卸载。内部兼容更新仍保留 ZIP 与更新块清单，不作为默认人工安装方式。当前不提供 Intel Mac、Linux ARM64 安装包。
 
-校验文件：[Windows EXE SHA-256](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.15/YuanXie-0.20.15-Windows-x64.exe.sha256) · [Mac PKG SHA-256](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.15/YuanXie-0.20.15-macOS-arm64.pkg.sha256) · [Mac DMG SHA-256](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.15/YuanXie-Desktop-0.20.15-macOS-arm64.dmg.sha256)。
+校验文件：[Windows EXE SHA-256](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.16/YuanXie-0.20.16-Windows-x64.exe.sha256) · [Mac PKG SHA-256](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.16/YuanXie-0.20.16-macOS-arm64.pkg.sha256) · [Mac DMG SHA-256](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.16/YuanXie-Desktop-0.20.16-macOS-arm64.dmg.sha256)。
 
 ## 本版功能与限制
 
@@ -24,9 +24,9 @@
 | 套餐与激活码 | 统一展示套餐额度、单次共享时长和默认有效期。生成激活码可沿用套餐设置，或为本批指定精确到分钟的截止时间。到期后仍可登录，系统会恢复之前仍有效的套餐身份。 |
 | 会议与共享 | Windows 会议可铺满当前显示器。成员列表集中显示设备请求，会议可分别恢复麦克风和共享声音。提供麦克风、摄像头、屏幕共享及共享声音；由操作系统权限、设备及所选音源支持情况决定是否可用 |
 | 设备请求与远程协助 | 可请求成员开启设备；远程键鼠操作须对方同意，保留可见状态与停止入口 |
-| 个人语音助手 | 可转写自己的麦克风或本机声音。成员开启麦克风或共享电脑声音时，可同时允许主持人转写这路声音，也可随时撤回。说完一题点「问题已说完」生成回答，再点这道题的「发布答案」，将回答正文写入所选面板文件。问答支持 Markdown 显示和复制，在面板结束前可重新打开查看。 |
+| 个人语音助手 | 可转写自己的麦克风或本机声音。模型自动优先参考飞书面经，库里缺少相关记录时直接作答。成员开启麦克风或共享电脑声音时，可同时允许主持人转写这路声音，也可随时撤回。说完一题点「问题已说完」生成回答，再点这道题的「发布答案」，将回答正文写入所选面板文件。问答支持 Markdown 显示和复制，在面板结束前可重新打开查看。 |
 | 本场简历与岗位 JD | 每位成员可填写临时材料或导入 PDF／DOCX／ODT／TXT／MD，单份上限 20 MiB；使用他人材料须来源本人确认，修改后需重新同意，可撤回 |
-| 文字记录与复盘 | 可导出 Word 面经、复盘，并按管理员配置保存到飞书；原始转写及 AI 内容需要人工核对，不保证识别和回答完全正确 |
+| 文字记录与复盘 | 管理员可从管理后台直接打开飞书「面试记录」表。可导出 Word 面经、复盘，并按管理员配置保存到飞书；原始转写及 AI 内容需要人工核对，不保证识别和回答完全正确 |
 | 会议录制 | 可录制会议画面，也可选择整个屏幕或指定窗口。录制前选择可用音源，完成后保存到本机。 |
 | 窗口捕获保护 | 取决于系统及捕获方式，不保证所有录屏中均排除窗口或无黑框；Linux 不支持防录屏 |
 
