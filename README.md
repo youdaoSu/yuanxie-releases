@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Windows x64（Intel / AMD） | [Windows 0.20.19 EXE 安装包](https://yuanxie.hengyuan.team/downloads/YuanXie-0.20.19-Windows-x64.exe) | 双击安装；再次运行新版安装包可覆盖升级；系统「已安装的应用」中卸载 |
 | Mac Apple Silicon（M 系列） | [macOS 0.20.19 ARM64 PKG 安装包](https://yuanxie.hengyuan.team/downloads/YuanXie-0.20.19-macOS-arm64.pkg) · [DMG](https://github.com/youdaoSu/yuanxie-releases/releases/download/v0.20.19/YuanXie-Desktop-0.20.19-macOS-arm64.dmg) | PKG 安装到「应用程序／远协.app」，新版可覆盖升级；退出应用后移至废纸篓卸载 |
-| Mac Intel（macOS 13 及以上） | [官网直连下载 Intel PKG](https://yuanxie.hengyuan.team/downloads/YuanXie-0.20.19-macOS-x64.pkg) · [国内加速下载](https://cnb.cool/hengyuan-yuanxie/yuanxie-releases/-/releases/download/v0.20.19/YuanXie-0.20.19-macOS-x64.pkg) | 打开安装包，安装到「应用程序／远协.app」。 |
+| Mac Intel（macOS 13 及以上） | [官网直连下载 Intel PKG](https://yuanxie.hengyuan.team/downloads/YuanXie-0.20.19-macOS-x64.pkg) · [国内下载入口](https://yuanxie.hengyuan.team/downloads/) | 打开安装包，安装到「应用程序／远协.app」。 |
 | Linux | [打开远协网页版](https://yuanxie.hengyuan.team/) | 在浏览器登录即可使用 |
 
 每份安装包提供同名 SHA-256 校验文件。Windows 安装和卸载仅处理程序文件，保留用户设置。Mac PKG 尚无 Apple Installer 签名，应用沿用开发签名，尚未通过 Apple 公证。内部兼容更新仍保留 ZIP 与更新块清单，不作为默认人工安装方式。

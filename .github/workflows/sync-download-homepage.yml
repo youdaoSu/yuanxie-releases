@@ -34,12 +34,15 @@ jobs:
            const version=tag.slice(1);
            const win='YuanXie-'+version+'-Windows-x64.exe';
            const mac='YuanXie-'+version+'-macOS-arm64.pkg';
+           const intel='YuanXie-'+version+'-macOS-x64.pkg';
            const dmg='YuanXie-Desktop-'+version+'-macOS-arm64.dmg';
            const assets=release.assets.filter(a=>a.state==='uploaded'&&a.size>0&&/^sha256:[a-f0-9]{64}$/.test(a.digest));
            const has=name=>assets.filter(a=>a.name===name).length===1;
            for(const name of [win,mac])if(!has(name)||!has(name+'.sha256'))throw Error('Verified installer and checksum are required: '+name);
+           const includeIntel=has(intel)&&has(intel+'.sha256');
            const includeDmg=has(dmg)&&has(dmg+'.sha256');
            const link=(label,name)=>'['+label+']('+releases+'/download/'+tag+'/'+name+')';
+           const official=(label,name)=>'['+label+'](https://yuanxie.hengyuan.team/downloads/'+name+')';
            const lines=readme.split(/(\r?\n)/);
            function replace(prefix,render) {
             const indexes=lines.map((line,i)=>line.startsWith(prefix)?i:-1).filter(i=>i>=0);
@@ -54,9 +57,10 @@ jobs:
             return cells.join('|');
            };
            replace('**当前版本：',()=> '**当前版本：'+version+'** · [查看最新发布说明与全部附件]('+releases+'/latest)');
-           replace('| Windows x64（Intel / AMD） |',line=>tableCell(line,link('Windows '+version+' EXE 安装包',win)));
-           replace('| Mac Apple Silicon（M 系列） |',line=>tableCell(line,link('macOS '+version+' ARM64 PKG 安装包',mac)+(includeDmg?' · '+link('DMG',dmg):'')));
-           replace('校验文件：',()=> '校验文件：'+[link('Windows EXE SHA-256',win+'.sha256'),link('Mac PKG SHA-256',mac+'.sha256'),...(includeDmg?[link('Mac DMG SHA-256',dmg+'.sha256')]:[])].join(' · ')+'。');
+           replace('| Windows x64（Intel / AMD） |',line=>tableCell(line,official('Windows '+version+' EXE 安装包',win)));
+           replace('| Mac Apple Silicon（M 系列） |',line=>tableCell(line,official('macOS '+version+' ARM64 PKG 安装包',mac)+(includeDmg?' · '+link('DMG',dmg):'')));
+           if(includeIntel)replace('| Mac Intel（macOS 13 及以上） |',line=>tableCell(line,official('官网直连下载 Intel PKG',intel)+' · [国内下载入口](https://yuanxie.hengyuan.team/downloads/)'));
+           replace('校验文件：',()=> '校验文件：'+[official('Windows EXE SHA-256',win+'.sha256'),official('Mac PKG SHA-256',mac+'.sha256'),...(includeIntel?[official('Intel Mac PKG SHA-256',intel+'.sha256')]:[]),...(includeDmg?[link('Mac DMG SHA-256',dmg+'.sha256')]:[])].join(' · ')+'。');
            return lines.join('');
           }
           
@@ -69,7 +73,8 @@ jobs:
            assert.match(simulated,/\*\*当前版本：0\.99\.1\*\*/);
            assert.match(simulated,/0\.99\.1-Windows-x64\.exe/);
            assert.match(simulated,/0\.99\.1-macOS-arm64\.pkg/);
-           assert.match(simulated,/Linux 0\.20\.2/);
+           if(later.assets.some(a=>a.name.endsWith('macOS-x64.pkg')))assert.match(simulated,/0\.99\.1-macOS-x64\.pkg/);
+           assert.match(simulated,/打开远协网页版/);
            assert.equal(syncHomepage(simulated,later),simulated);
            assert.throws(()=>syncHomepage(before,{...later,prerelease:true}));
            assert.throws(()=>syncHomepage(before,{...later,assets:[]}));
